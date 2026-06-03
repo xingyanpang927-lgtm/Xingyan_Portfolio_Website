@@ -1,6 +1,13 @@
 node_modules/
 .DS_Store
 Backup/
-Projects/
-Assets/Demo.psd
 fonts/
+
+# Large source files — not needed for the website
+*.mp4
+*.mov
+*.psd
+*.ai
+Projects/Design/GKMC/GKMC_3.pdf
+Projects/Design/GKMC/GKMC_3presqual.pdf
+Assets/Demo.psd
