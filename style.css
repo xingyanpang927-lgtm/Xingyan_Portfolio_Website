@@ -1,0 +1,1075 @@
+/* ====================
+   全局基础设置与正文排版
+==================== */
+html, body {
+    overflow-x: clip; 
+    width: 100%;
+}
+body {
+    background-color: #ffffff;
+    color: #1a1a1a; 
+    
+    /* 调用你之前添加的 55 Roman 作为正文 */
+    font-family: "neue-haas-grotesk-text", sans-serif; 
+    font-weight: 400; 
+    font-style: normal;
+    
+    margin: 0;
+    padding: 0;
+}
+
+/* ====================
+   标题排版设置
+==================== */
+h1 {
+    /* 专门为标题调用 Display 家族 */
+    font-family: "neue-haas-grotesk-display", sans-serif;
+    
+    /* 精准调用刚刚添加的 65 Medium */
+    font-weight: 600; 
+    
+    color: #e63f10; /* 你的品牌橙色 */
+}
+
+/* ====================
+   2. 橙色控制按钮 (画面的右上角)
+==================== */
+.back-square {
+    position: fixed; 
+    top: 20px;       
+    left: 20px;     
+    width: 60px;     
+    height: 60px;    
+    background-color: #e63f10; /* 你的主品牌色 */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none; 
+    color: white;
+    font-size: 30px; /* 加号大一点 */
+    font-weight: bold;
+    z-index: 9999; /* 保持最高层级，永远在最前面 */
+    transition: transform 0.3s;
+}
+.custom-logo {
+    width: 50px; /* 根据你 Logo 的实际比例调整大小 */
+    height: auto;
+}
+
+.back-square:hover {
+    transform: scale(1.1); /* 鼠标放上去时放大一点点 */
+}
+
+/* ====================
+   3. 侧滑菜单样式 (已修改为亮色系)
+==================== */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 200px;
+    height: 100vh; 
+    background-color: #fafafa; /* 极其浅的灰色，用于和纯白背景区分层级 */
+    box-shadow: -5px 0 15px rgba(0,0,0,0.05); /* 添加一个非常轻柔的阴影，让菜单有浮在上面的物理感 */
+    padding: 100px 40px 40px 40px;
+    z-index: 9998;
+    transition: left 0.4s cubic-bezier(0.77, 0, 0.175, 1); 
+}
+
+/* ====================
+   侧边栏个人照片样式
+==================== */
+.profile-photo {
+    width: 150px; 
+    height: 150px; 
+    object-fit: cover; 
+    
+    /* 👇 转移过来的对齐魔法：单独把照片往左拉 20px */
+    margin-left: -20px; 
+    margin-top: 50px;
+    /* 保持原有的底边距和旋转效果 */
+    margin-bottom: 20px; 
+    transform: rotate(-4deg); 
+    transition: transform 0.3s ease; 
+}
+
+.profile-photo:hover {
+    transform: rotate(0deg);
+}
+
+/* ====================
+   侧边栏个人简介文字样式
+==================== */
+.bio {
+    /* 👇 让文字也跟着照片一起向左拉 20px 对齐 */
+    margin-left: -20px; 
+    
+    /* 替代之前盒子的 margin-bottom: 50px，将文字和下方的导航栏推开距离 */
+    margin-bottom: 50px; 
+
+    
+    /* (可选) 你可以在这里单独控制这行小字的颜色或行高 */
+    color: #666666;
+    line-height: 1.5;
+}
+
+.side-menu.open-state {
+    left: 0; /* 滑进屏幕 */
+}
+
+/* 侧边菜单内部排版调整 */
+.polaroid-box {
+    margin-bottom: 50px;
+    padding: 10px 10px 30px 10px;
+    /* 1. 强制清空左侧的内边距，让内容贴紧父元素的左边缘 */
+    padding-left: 0;
+    margin-left: 0;
+    background-color: transparent; /* 让白色底板变透明 */
+    box-shadow: none;              /* 彻底干掉阴影 */
+    border: none;                  /* 如果有边框的话，也干掉 */
+    transform: none;               /* 如果之前有倾斜效果，用这行把它摆正 */
+}
+
+.photo-placeholder {
+    background: #ccc;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-links a {
+    display: block; 
+    color: #656262;
+    text-decoration: none;
+    font-size: 24px;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+}
+
+.menu-links a:hover {
+    color: #e63f10; 
+}
+
+/* ====================
+   英雄区样式 (极简留白风格)
+==================== */
+.hero-section {
+    width: 100%;
+    max-width: 95%; /* 限制最大宽度，防止在大屏幕上图片过长拉伸 */
+    margin: 0 auto 20px auto; /* 居中对齐，并在下方留出呼吸空间 */
+    background-color: #ffffff;
+    /* 👇 核心升级 1：让它粘在屏幕顶部，并在 Z 轴的底层 */
+   
+    padding-bottom: 140px;
+}
+
+.hero-image-wrapper {
+    width: 100vw;
+    /* 2. 突破边界的核心魔法 */
+    position: relative;
+    left: 50%; /* 先将盒子的左边缘推到屏幕正中间 */
+    transform: translateX(-50%); /* 再把盒子向左拉回它自身宽度的一半，完美跨越左右边界 */
+
+    height: 85vh; /* 占据屏幕大约 65% 的高度 */
+    overflow: hidden;
+    margin-bottom: 15px; /* 图片与下方文字的间距 */
+}
+
+#heroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保证图片铺满画框且比例不失调 */
+    transition: opacity 0.5s ease; /* 为图片切换增加一个极其轻微的过渡效果 */
+}
+
+/* 文本排版：严格左对齐，去修饰化 */
+.hero-text {
+    /* 1. 强制绝对左对齐，拒绝任何隐形的居中干扰 */
+    text-align: left;
+    width: 100%;
+    
+    /* 2. 核心修复：将之前的 padding 清零，让它彻底与 95% 容器的真实左边缘贴合 */
+    padding: 0; 
+    
+    /* 3. 给文字和上方的巨幅图片之间增加一点呼吸空间（可根据你的喜好微调） */
+    margin-top: 15px; 
+}
+
+/* 确保内部的标题和副标题也不会自带多余的边距 */
+.hero-text h1, 
+.hero-text p {
+    text-align: left;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.hero-text h1 {
+    font-family: "neue-haas-grotesk-display", sans-serif;
+    font-weight: 600; /* 65 Medium */
+    font-size: 2rem;
+    color: #1a1a1a;
+    margin: 0 0 5px 0;
+    text-transform: capitalize; 
+}
+
+.hero-text p {
+    font-family: "neue-haas-grotesk-text", sans-serif;
+    font-weight: 400; /* 55 Roman */
+    font-size: 1rem;
+    color: #666666; /* 稍微弱化副标题颜色 */
+    margin: 0;
+}
+/* ====================
+   全新融合：顶部信息栏与极简网格系统
+==================== */
+
+/* 顶部固定信息栏 */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    /* 👇 核心修复：改变盒模型的计算方式，防止内边距撑破屏幕 */
+    box-sizing: border-box;
+    
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 500;
+    z-index: 9999;
+    
+    color: white; 
+    mix-blend-mode: difference; /* 遇到白底变黑，遇到图片变白 */
+    pointer-events: none; 
+}
+/* 👇 新增：强制绝对居中魔法 */
+.nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /* 无论两边的文字有多长，这一句都能保证它绝对处于屏幕正中心 */
+}
+/* ====================
+   极客代码跳动横幅 (Scramble Bar)
+==================== */
+.code-hello-bar {
+    /* 依然固定在底部，保留之前的主动收缩逻辑 */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    
+    /* 采用深色背景搭配橙色代码，极具开发者大会的视觉冲击力 */
+    background-color: #e63f10; 
+    color:#1a1a1a ; 
+    padding: 18px 0;
+    text-align: center;
+    z-index: 100;
+
+    /* 保证向下滚动收缩的丝滑 */
+    transition: transform 0.1s linear; 
+    will-change: transform;
+}
+
+.code-container {
+    display: flex;
+   justify-content: space-evenly;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 10px; /* 控制各个词之间的间距 */
+}
+
+.scramble-slot {
+   /* 🌟 核心修复：换回你原本的品牌字体 */
+    font-family: "neue-haas-grotesk-display", sans-serif;
+    font-size: 18px;
+    font-weight: 600; /* 65 Medium */
+    letter-spacing: 0cap;
+    
+    /* 锁定高度和行高，防止跳动时撑破容器 */
+    line-height: 1;
+   /* min-width: 120px; */
+    display: inline-block;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* 弹性作品网格 */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 60px 20px;
+    padding: 100px 24px 60px;
+    width: 100%;
+    max-width: 95%; 
+    margin: 0 auto;
+    margin-top: -50px;
+/* 🌟 核心救命代码：强制内边距向内挤压，绝不撑爆屏幕！ */
+    box-sizing: border-box;
+    /* 👇 核心升级 2：赋予它更高的层级，并加上纯白背景，用来遮挡底下的英雄区 */
+    position: relative;
+    z-index: 10;
+    background-color: #ffffff; /* 必须有颜色，否则底下文字会透过来 */
+    
+   
+}
+
+/* 单个作品卡片及交互 */
+.portfolio-item {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+
+    /* 👇 动画初始状态：透明度为 0，并且位置向下偏移 40px */
+    opacity: 0;
+    transform: translateY(40px);
+    
+    /* 👇 设定贝塞尔曲线动画，让上浮的动作显得缓慢且顺滑 */
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 👇 动画结束状态：当 JS 加上 .visible 时，恢复原状 */
+.portfolio-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.item-meta {
+    display: flex;
+    justify-content: flex-start;
+    align-items: baseline;
+    margin-bottom: 12px;
+}
+
+.item-number {
+    /* 1. 精准调用真正包含 65 Medium 的 Display 家族 */
+    font-family: "neue-haas-grotesk-display", sans-serif;
+    
+    font-size: 20px; 
+    
+    /* 2. 这里的 600 现在会完美映射到真正的 65 Medium 字体文件，拒绝浏览器强行拉伸 */
+    font-weight: 600; 
+    
+    color: #000000; 
+    margin-right: 16px;
+}
+
+.item-name {
+    font-size: 14px;
+    font-weight: normal;
+    text-transform: capitalize; 
+}
+
+.image-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    /*aspect-ratio: 4 / 3; /* 默认比例，你也可以改成 3/4 */
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.portfolio-item:hover .image-wrapper img {
+    transform: scale(1.05); /* 鼠标悬浮轻微放大 */
+}
+
+/* ====================
+   手动排版控制工具箱
+==================== */
+
+/* 1. 画框比例控制 */
+.landscape { aspect-ratio: 4 / 3; }   /* 标准横版 */
+.portrait  { aspect-ratio: 3 / 4; }   /* 标准竖版 */
+.square    { aspect-ratio: 1 / 1; }   /* 正方形 */
+.cinema    { aspect-ratio: 16 / 9; }  /* 电影宽画幅 */
+
+/* 2. 网格跨度控制 (打破单调，塑造视觉焦点) */
+/* 使用媒体查询确保只在电脑大屏幕上跨列，手机上保持单列以保证阅读体验 */
+@media (min-width: 768px) {
+    /* 横向跨越 2 列 (变得更宽) */
+    .span-2 { grid-column: span 2; } 
+    
+    /* 纵向跨越 2 行 (变得更高，极具压迫感) */
+    .span-row-2 { grid-row: span 2; } 
+
+    .span-all {
+    /* 从网格的最左端一直跨越到最右端 */
+    grid-column: 1 / -1 !important; 
+    width: 100% !important;
+    }
+    
+    /* 终极巨无霸 (同时跨越 2行 2列，适合绝对的重磅作品) */
+    .hero-item { 
+        grid-column: span 2; 
+        grid-row: span 2; 
+    }
+    /* 👇 新增的规则：横跨 3 列（极其宽的横幅） */
+    .span-3 { grid-column: span 3; } 
+    
+    /* 👇 新增的规则：纵跨 3 行（极其长的垂直海报） */
+    .span-row-3 { grid-row: span 3; } 
+    
+    /* 你甚至可以组合：跨 3 列，同时跨 2 行 */
+    .super-hero { grid-column: span 3; grid-row: span 2; }
+}
+
+/* ====================
+   特效工具箱：精细裁切与对齐 (Crop & Position)
+==================== */
+
+/* 1. 快速对齐法 */
+/* 露出顶部（图片在画框内往下窜） */
+.focus-top img {
+    object-position: center top;
+}
+
+/* 露出底部（图片在画框内往上提） */
+.focus-bottom img {
+    object-position: center bottom;
+}
+
+/* 2. 极致精准的百分比控制法 */
+/* 规则说明：第一个值是左右 (默认50%居中)，第二个值是上下 (0%是最顶，100%是最底) */
+
+/* 稍微往下窜一点（重点展示偏上方的区域） */
+.focus-y-20 img {
+    object-position: 50% 20%; 
+}
+
+/* 稍微往上提一点（重点展示偏下方的区域） */
+.focus-y-80 img {
+    object-position: 50% 80%; 
+}
+
+/* --- 3. 精准角度旋转 (90度 / 180度) --- */
+
+/* 顺时针旋转 90 度 */
+.rotate-90 img {
+    transform: rotate(90deg);
+}
+/* 必须补全悬停状态：保持 90 度旋转的同时放大 1.05 倍 */
+.portfolio-item.rotate-90:hover .image-wrapper img {
+    transform: rotate(90deg) scale(1.05);
+}
+
+/* 逆时针旋转 90 度 (如果你需要向左倒) */
+.rotate-minus-90 img {
+    transform: rotate(-90deg);
+}
+.portfolio-item.rotate-minus-90:hover .image-wrapper img {
+    transform: rotate(-90deg) scale(1.05);
+}
+
+/* 旋转 180 度 (完全倒置) */
+.rotate-180 img {
+    transform: rotate(180deg);
+}
+.portfolio-item.rotate-180:hover .image-wrapper img {
+    transform: rotate(180deg) scale(1.05);
+}
+
+/* ====================
+   二级页面极简头部 (Page Header)
+==================== */
+.page-header {
+    /* 顶部留出 120px 空间，避免被顶部的时钟栏遮挡 */
+    padding: 120px 24px 40px 24px;
+    width: 100%;
+    max-width: 95%;
+    margin: 0 auto;
+    text-align: left;
+    /* 👇 核心魔法 1：让它粘在屏幕顶部，并在 Z 轴的底层 */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* 🌟 核心救命代码 2 */
+    box-sizing: border-box;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #e63f10; /* 品牌橙色 */
+    font-family: "neue-haas-grotesk-display", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.back-link:hover {
+    opacity: 0.6;
+}
+
+.page-title {
+    font-size: 3rem;
+    color: #1a1a1a;
+    margin: 0;
+    text-transform: capitalize;
+}
+
+/* ====================
+   摄影页面：自由散落画廊 (Freeform Gallery)
+==================== */
+.gallery-canvas {
+    position: relative;
+    width: 100%;
+    /* 让画布足够高，比如 200vh 代表两个屏幕的高度，你可以随意调整 */
+    min-height: 200vh; 
+    margin-top: 40px;
+    overflow: hidden; /* 防止照片跑到屏幕外面导致横向滚动条 */
+
+    /* 👇 核心魔法 2：赋予它更高的层级，并加上纯白背景，用来遮挡底层 */
+    z-index: 10;
+    background-color: #ffffff; 
+    
+    /* 为了覆盖效果更平滑，可以给顶部加一点透明的内边距作为缓冲 */
+    padding-top: 20px;
+}
+
+.gallery-photo {
+    position: absolute;
+    cursor: pointer;
+    /* 鼠标悬停时的平滑过渡动画 */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 0s;
+}
+
+.gallery-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* 极其轻微的阴影，让照片有贴在墙上的立体感 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+}
+
+.gallery-photo:hover {
+    transform: scale(1.05); /* 悬停放大 */
+    z-index: 50; /* 悬停时保证它在最顶层，不被其他照片遮挡 */
+}
+
+/* ====================
+   摄影页面：暗房灯箱 (Lightbox)
+==================== */
+.lightbox {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(10, 10, 10, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 10000;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 🌟 新增：这是那个隐形包装盒，让照片和文字横向排列、底部对齐 */
+.lightbox-content-wrapper {
+    display: flex;
+    flex-direction: row; /* 横向排列 */
+    align-items: flex-end; /* 底端对齐，这就是你草图想要的效果！ */
+    gap: 24px; /* 照片和右侧文字之间的距离，可随意调整 */
+    max-width: 90vw; /* 确保整体不会超出屏幕 */
+    max-height: 85vh;
+
+    width: 100%; 
+    justify-content: center;
+}
+
+.lightbox img {
+    /* 去掉了这里原本的 max-width: 85%，因为现在它受 wrapper 保护了 */
+    max-height: 85vh; /* 限制最高高度 */
+    max-width: 100%;
+    min-width: 0;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.lightbox-close:hover {
+    opacity: 0.6;
+}
+
+/* 🌟 核心修改：移除 absolute 定位，让它自然跟随在照片右侧 */
+.lightbox-meta {
+    text-align: left; /* 文字左对齐，像诗集一样的排版 */
+    color: #ffffff;
+    font-family: "neue-haas-grotesk-text", sans-serif;
+    font-size: 12px; /* 字体可以稍微缩小一点更显精致 */
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    opacity: 0.7; /* 稍微降低透明度，不抢照片风头 */
+    
+    flex-shrink: 0; /* 防止文字被极宽的照片过度挤压变形 */
+    margin-bottom: 5px; /* 视觉微调：让文字底部和照片底部更齐平 */
+}
+
+.lightbox-meta span {
+    display: block; 
+}
+
+/* ====================
+   智能响应断点：当屏幕宽度小于 800px 时触发
+==================== */
+@media (max-width: 800px) {
+    .lightbox-content-wrapper {
+        /* 👇 将横向排列改为垂直堆叠 */
+        flex-direction: column; 
+        /* 👇 文字和照片改为左对齐 */
+        align-items: flex-start; 
+        gap: 15px; /* 缩小照片和文字的上下间距 */
+        max-height: 95vh; /* 窄屏下稍微放宽总高度限制 */
+    }
+
+    .lightbox img {
+        /* 👇 给下方的文字留出足够的呼吸空间 */
+        max-height: 65vh; 
+    }
+
+    .lightbox-meta {
+        /* 取消之前的底部对齐修正，恢复自然边距 */
+        margin-bottom: 0; 
+    }
+}
+
+/* ====================
+   🔥 GKMC 动态橱窗 (基础外框与纯黑舞台)
+==================== */
+.gkmc-showcase-card {
+    /* 强制涂黑背景 */
+    background-color: #1a1a1a !important; 
+    padding: 20px 4vw !important; 
+    border-radius: 4px !important; 
+    display: flex;
+    overflow: hidden; 
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    cursor: grab;
+    /* 锁定高度，保证沉浸感 */
+    height: calc(100vh - 40px) !important;
+    min-height: 600px !important; 
+
+    /* 之前加过的 GPU 加速和防隐形魔法，保证黑底坚如磐石 */
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+/* ====================
+   🔥 核心骨架：非对称网格容器 (千万不能丢！)
+==================== */
+.gkmc-window {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    /* 核心偏置魔法：左28% (Logo) | 中57% (书本) | 右15% (按钮) */
+    grid-template-columns: 28% 57% 15%; 
+    align-items: center;
+    gap: 2%; 
+}
+/* 🎯 左侧：Z 型 Logo (解除尺寸封印) */
+.gkmc-z-logo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px; 
+    width: 100%;
+    max-width: 500px; /* 允许它变得极其巨大 */
+    margin: 0 auto; 
+
+     /* 🌟 核心修复 3：禁止鼠标框选文字和元素 */
+    user-select: none;
+    -webkit-user-select: none;
+}
+.z-img { width: 100%; height: auto; object-fit: contain; transition: transform 0.4s ease; /* 🌟 核心修复 4：禁止原生图片拖拽（保留 hover 放大能力） */
+    -webkit-user-drag: none;}
+.z-img:hover { transform: scale(1.1); }
+.z-g { grid-column: 1; grid-row: 1; transform: translateY(-15px); }
+.z-k { grid-column: 2; grid-row: 1; transform: translateY(20px); }
+.z-m { grid-column: 1; grid-row: 2; transform: translateY(-20px); }
+.z-c { grid-column: 2; grid-row: 2; transform: translateY(15px); }
+.gkmc-z-logo img { filter: brightness(0) invert(1); }
+
+/* 🎯 右侧：操作按钮区域 */
+.gkmc-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: flex-end;
+    padding-right: 20px;
+    height: 100%;
+    padding-bottom: 30px; 
+    gap: 8px; 
+    z-index: 20; 
+
+    /* 🌟 核心修复 5：禁止框选按钮文字 */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 🎯 纯字体按钮 (极致缩小的对比美学) */
+.gkmc-btn.pure-text {
+    font-family: "neue-haas-grotesk-text", sans-serif;
+    font-weight: 400; 
+    font-size: 1.2rem; /* 🌟 缩小字号，还原精致感 */
+    color: #ffffff;
+    background: none;
+    border: none;
+    padding: 0;
+    min-width: 0;
+    text-transform: capitalize;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+.gkmc-btn.pure-text:hover { color: #e63f10; transform: none; }
+
+/* 🎯 中间：3D 书本舞台 (右偏对齐) */
+.book-scene {
+    width: 100%;
+    height: 100%; 
+    display: flex;
+    /* 🌟 重心偏移魔法：强制书本在自己的网格内靠右排列，彻底摆脱死板的居中！ */
+    justify-content: flex-end; 
+    align-items: center;
+    perspective: 2500px; 
+    padding-right: 5%; /* 距离右侧按钮留出一道空气墙 */
+}
+
+.book-wrapper {
+    position: relative;
+
+   /* 🌟 核心防撞装甲：流体计算引擎！ */
+    width: 50%; 
+    height: auto; 
+    max-width: calc(75vh * (280 / 380));
+    max-height: 75vh; /* 高度最多占屏幕 75%，保证上下呼吸感 */
+    aspect-ratio: 280 / 380; 
+    
+    flex-shrink: 0; 
+    transform-style: preserve-3d;
+    will-change: transform;
+    
+    transform: translateY(-120vh) scale(0.9);
+    opacity: 0;
+    transition: transform 1.5s 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.2s ease;
+}
+
+/* 当进入屏幕视野时触发的状态 */
+.gkmc-showcase-card.visible .book-wrapper {
+    /* 目标状态：稳稳砸入舞台中央，完全显形 */
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    
+    /* 入场物理速度：向下坠落 (带 0.2s 的重力延迟感) */
+    transition: transform 1.2s 0.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.2s 0.2s ease;
+}
+
+/* 🎯 每一张纸张的物理属性 */
+.book-page {
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    top: 0; left: 0;
+    transform-origin: left center; 
+    box-shadow: inset 4px 0 15px rgba(0,0,0,0.05), 5px 10px 20px rgba(0,0,0,0.15);
+    
+    /* 👇 核心修复 1：赋予每一页纸真正的 3D 空间，禁止浏览器将其压扁成 2D */
+    transform-style: preserve-3d;
+
+    will-change: transform;
+}
+
+/* 🎯 纸张正反两面的通用属性 */
+.page-face { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    top: 0; left: 0; 
+    
+    /* 👇 核心修复 2：增加 -webkit- 前缀兼容性，确保翻过去时正面绝对隐形 */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden; 
+    
+    /* 给没有图片的背面一个默认的高级黑底色，防止闪烁 */
+    background-color: #1a1a1a; 
+}
+
+/* 🌟 性能大招 A：用纯 CSS 渐变“画”出书脊的阴影和边缘的高光。
+   这在 GPU 看来只是一张静态贴图，性能开销几乎为 0，但 3D 体积感极强！ */
+.page-face::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; /* 绝对不能少，防止遮挡鼠标交互 */
+    
+    /* 魔法渐变：左侧(书脊处)浓重阴影 -> 中间透明 -> 右侧(书页边缘)微弱高光切边 */
+    background: linear-gradient(
+        to right, 
+        rgba(0,0,0,0.5) 0%, 
+        rgba(0,0,0,0.05) 8%, 
+        rgba(0,0,0,0) 30%, 
+        rgba(0,0,0,0) 98%, 
+        rgba(255,255,255,0.15) 100%
+    );
+}
+/* 🌟 性能大招 B：智能环境阴影。
+   只让“第一张纸(封面)”和“最后一张纸(封底)”向后方投射真实的物理阴影！ */
+.gkmc-sheet:first-child,
+.gkmc-sheet:last-child {
+    box-shadow: 10px 20px 40px rgba(0, 0, 0, 0.8);
+}
+.book-page img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 2px 5px 5px 2px;
+    /* 🌟 核心修复：彻底封杀浏览器的默认图片拖拽和长按保存行为！ */
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.front-cover { 
+    z-index: 5; 
+    transform: rotateY(0deg); 
+    /* 离场合书速度 */
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gkmc-showcase-card.visible .front-cover {
+    transform: rotateY(-179deg); 
+    /* 入场翻开速度：必须等待 1.4s 降落完成后再翻开封面 */
+    transition: transform 1.5s 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.flip-page { z-index: 4; transform-style: preserve-3d; transform: rotateY(0deg); }
+.page-face { position: absolute; width: 100%; height: 100%; top: 0; left: 0; backface-visibility: hidden; }
+.back-face { transform: rotateY(180deg); }
+.back-cover { z-index: 1; }
+
+/* ⚠️ 注意：不要在这里加上任何 @keyframes 代码！完全依靠上面的 transition！ */
+
+/* ====================
+   🎥 通用视频去壳播放器装甲
+==================== */
+.custom-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    overflow: hidden;
+    border-radius: 2px;
+    
+    /* 🌟 防弹玻璃：屏蔽鼠标所有事件，彻底干掉 YouTube 暂停和跳转 */
+    pointer-events: none; 
+    user-select: none;
+}
+
+.custom-video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* 强行放大 5%，切除 YouTube 偶尔露出的黑色标题阴影 */
+    transform: scale(1.05); 
+}
+
+/* ====================
+   📦 GKMC 内部黑框橱窗
+==================== */
+.gkmc-showcase-card {
+    position: relative;
+    width: 100%;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    padding: 60px 5vw;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 20px; /* 和上方的标题拉开距离 */
+}
+
+/* ====================
+   📱 动态橱窗：竖屏重构 (垂直字母布局)
+==================== */
+@media (max-width: 1100px) {
+    /* 🌟 为竖屏解除桌面装甲，换上更大尺寸的移动端装甲 */
+   .book-wrapper {
+        /* 竖屏下右侧空间很大，闭合时给它 48% (翻开 96%)，保证视觉最大化且不碰边 */
+        width: 48%; 
+        
+        max-height: 60vh;
+        /* 同样锁死比例上限 */
+        max-width: calc(60vh * (280 / 380));
+    }
+
+    .gkmc-showcase-card {
+        height: auto !important; 
+        min-height: 85vh !important; 
+        padding: 40px 5vw !important; 
+    }
+
+    .gkmc-window {
+        /* 🌟 竖屏网格重组：左列只留 15% 给垂直 Logo，剩下 85% 给书本 */
+        grid-template-columns: minmax(50px, 15%) 1fr; 
+        grid-template-rows: 1fr auto; 
+        gap: 20px; 
+    }
+
+    /* 🎯 极其关键：打碎 2x2 网格，变为垂直堆叠！ */
+    .gkmc-z-logo {
+        grid-column: 1;
+        grid-row: 1 / span 2; /* 让它纵向贯穿整个橱窗 */
+        
+        display: flex; /* 改用弹性盒子 */
+        flex-direction: column; /* 🌟 强制四个字母 G K M C 从上往下排队！ */
+        justify-content: center;
+        align-items: center;
+        gap: 15px; 
+        margin: 0;
+        max-width: 100px; /* 控制单列字母的大小 */
+
+    
+    }
+
+   /* 🌟 清除桌面端为了拼凑 Z 字型而写的上下偏移量，去掉暴力的 !important */
+    .z-g, .z-k, .z-m, .z-c {
+        transform: none; 
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    /* 🌟 重新为竖屏注入专属的放大魔法，赋予它最高优先级 */
+    .gkmc-z-logo .z-img:hover {
+        transform: scale(1.1) !important;
+    }
+
+    .book-scene {
+        grid-column: 2;
+        grid-row: 1;
+        /* 在竖屏有限的空间内，书本居中展示以保证最大可视面积 */
+        justify-content:  flex-end;
+        padding-right: 0;
+        height: 60vh; 
+    }
+
+    .gkmc-actions {
+        grid-column: 2;
+        grid-row: 2;
+        padding-bottom: 0;
+        align-items: flex-end; /* 按钮依然死死钉在右下角 */
+    }
+}
+
+/* ====================
+   📱 极限求生：专属手机端重构 (拯救 iPhone 窄屏)
+==================== */
+@media (max-width: 768px) {
+    /* 1. 拯救被挤压的黑色橱窗，找回丢失的 5% 呼吸感 */
+    .gkmc-showcase-card {
+        min-height: auto !important; /* 别再拉得像一根长条面条了 */
+        height: auto !important;
+
+        width: 100% !important; 
+        max-width: 100% !important;
+        padding: 30px 20px 40px 20px !important; /* 底部稍微多留10px呼吸感 */
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+   /* 2. 开启弹性堆叠，激活【任意重排】魔法 */
+    .gkmc-window {
+        height: auto !important; /* 🌟 核心杀招 2：不允许拉伸！ */
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        gap: 25px !important; /* 控制书、Logo、按钮之间的紧凑间距 */
+        width: 100% !important;
+    }
+
+    /* 🎯 3. 元素顺序瞬间重排 (Flex Order 魔法) */
+    /* 我们不需要改 HTML，直接用 CSS 给它们重新排队！ */
+    .book-scene { order: 1 !important; }   /* 书本排第一（最上面） */
+    .gkmc-z-logo { order: 2 !important; }  /* 字母排第二（中间） */
+    .gkmc-actions { order: 3 !important; } /* 按钮排第三（最下面） */
+
+    /* 4. 终极几何魔法：书本的绝对居中对齐 */
+    .book-scene {
+        position: relative !important; 
+        width: 100% !important;
+        height: auto !important;
+        display: block !important; /* 必须覆盖掉之前的 flex，让绝对定位生效 */
+        padding: 0 !important;
+    }
+
+    .book-wrapper {
+        position: relative !important;
+        /* 🪄 魔法开始：强行把“合上书本”的左边书脊，死死钉在屏幕绝对中心线！ */
+        left: 50% !important; 
+        
+        /* 单页占比 45%。
+           合上时：占屏幕右半边的 50%~95% (完美留出右侧 5% 空气墙)
+           翻开时向左倒：占屏幕左半边的 5%~50% (完美留出左侧 5% 空气墙) */
+        width: 48% !important; 
+        
+        /* 解除大屏上的高度限制，让手机端自己算真实比例 */
+        max-width: none !important; 
+        max-height: none !important; 
+    }
+
+    /* 5. 缩小并横排 Logo (完美塞进绿框下方) */
+    .gkmc-z-logo {
+        display: flex !important;
+        flex-direction: row !important; 
+        width: 100% !important;
+        max-width: 180px !important; /* 🌟 强制缩小这四个字母的整体宽度！ */
+        margin: 0 auto !important;
+        gap: 8px !important;
+    }
+
+    .z-img {
+        width: 25% !important; /* 让四个字母平分这 180px，绝对不会再撑爆屏幕 */
+        height: auto !important;
+        transform: none !important; /* 清除所有桌面端残留的上下位移 */
+    }
+
+    /* 5. 跳转按钮收底，居中展示 */
+    .gkmc-actions {
+        height: auto !important; /* 🌟 核心杀招 3：绝不允许再往下顶了！ */
+        justify-content: center !important; /* 按钮乖乖居中 */
+        width: 100% !important;
+        align-items: center !important; /* 居中对齐更符合竖屏阅读习惯 */
+        padding: 0 !important;
+    }
+}

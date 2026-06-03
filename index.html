@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xingyan | Portfolio</title>
+    
+    <!-- 这里就是你说的 Web Code，直接向服务器请求字体 -->
+    <link rel="stylesheet" href="https://use.typekit.net/ewb3jrm.css">
+    <link rel="stylesheet" href="https://use.typekit.net/ewb3jrm.css">
+    <!-- 你的核心样式表，必须放在字体链接的下方 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   <!-- 🌟 新增：智能反色顶部信息栏 -->
+    <header class="top-nav">
+        <!-- 左侧留空，为底下的橙色 Logo 让出视觉空间 -->
+        <div class="nav-left"></div>
+        
+        <!-- 中间：你的工作室名称 -->
+        <div class="nav-center">Studio Xingyan</div>
+        
+        <!-- 右侧：时间 -->
+        <div class="nav-right"id="liveTime">00:00:00</div>
+    </header>
+   <!-- ====================
+     主页英雄区 (Hero Section)
+    ==================== -->
+    <section class="hero-section">
+        <div class="hero-image-wrapper">
+            <!-- 这里的 src 是空的，JS 会自动填入图片 -->
+            <img id="heroImage" src="" alt="Featured Work">
+        </div>
+        
+        <div class="hero-text">
+            <!-- 🌟 修复：必须加上 id="heroTitle" 才能让 JS 找到它 -->
+            
+            <p id="heroSubtitle">Project Category / Year</p>
+        </div>
+
+        
+    </section>
+<!-- 👇 更新后的条幅结构：包含 16 个全球问候语坑位 -->
+<div class="code-hello-bar" id="activeMarquee">
+    <div class="code-container">
+        <span class="scramble-slot" data-initial="Hello">&lt; Hello &gt;</span>
+        <span class="scramble-slot" data-initial="你好">&lt; 你好 &gt;</span>
+        <span class="scramble-slot" data-initial="Bonjour">&lt; Bonjour &gt;</span>
+        <span class="scramble-slot" data-initial="Hola">&lt; Hola &gt;</span>
+        <span class="scramble-slot" data-initial="こんにちは">&lt; こんにちは &gt;</span>
+        <span class="scramble-slot" data-initial="Ciao">&lt; Ciao &gt;</span>
+        <span class="scramble-slot" data-initial="Guten Tag">&lt; Guten Tag &gt;</span>
+        <span class="scramble-slot" data-initial="안녕하세요">&lt; 안녕하세요 &gt;</span>
+        
+        <!-- 下方为全新扩充的语种 -->
+        <span class="scramble-slot" data-initial="Olá">&lt; Olá &gt;</span>
+        <span class="scramble-slot" data-initial="Привет">&lt; Привет &gt;</span>
+        <span class="scramble-slot" data-initial="Namaste">&lt; Namaste &gt;</span>
+        <span class="scramble-slot" data-initial="Sawasdee">&lt; Sawasdee &gt;</span>
+        <span class="scramble-slot" data-initial="Merhaba">&lt; Merhaba &gt;</span>
+        <span class="scramble-slot" data-initial="Hallo">&lt; Hallo &gt;</span>
+        <span class="scramble-slot" data-initial="Hej">&lt; Hej &gt;</span>
+        <span class="scramble-slot" data-initial="Jambo">&lt; Jambo &gt;</span>
+    </div>
+</div>
+    <!-- 🌟 修复：把作品网格容器放在英雄区的外面（下方） -->
+    <main class="portfolio-grid" id="portfolioGrid">
+     
+    </main>
+
+    <!-- 下面的 <h1 style="color: #e63f10;">Neue haas </h1> 可以删掉了，因为英雄区里已经有了 -->
+    <p>这是我的设计作品集起航的地方。</p>
+
+    <a href="#" class="back-square" id="menuBtn">
+    <!-- 将 + 号替换为你的 Logo 图片 -->
+    <!-- ⚠️ 请将 src 里的路径替换为你真实 logo 图片的名字 -->
+    <img src="Assets/Xingyan_Branding_Logo-Transparent.webp" alt="Menu Logo" class="custom-logo">
+</a>
+
+    <div class="side-menu" id="myMenu">
+    
+    <!-- 照片和简介现在直接贴在 side-menu 上 -->
+    <img src="Assets/Profile.webp" alt="Profile" class="profile-photo">
+    <p class="bio">"this is me LOL"</p>
+    
+    <!-- 下方的导航菜单保持原样 -->
+    <nav class="menu-links">
+        <a href="design.html">Design</a>
+        <a href="photography.html">Photography </a>
+        <a href="video.html">Video</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html" style="margin-top: 40px; font-size: 18px; opacity: 0.5;">Back to Home</a>
+    </nav>
+</div>
+
+   
+    
+    <!-- 🌟 第二步：引入控制英雄页轮换和网格生成的逻辑脚本 -->
+    <script src="script.js"></script>
+
+    <!-- 👇 下面这是你原有的菜单栏交互脚本，保持原样完全不用动 👇 -->
+    <script>
+        const btn = document.getElementById('menuBtn');
+        const menu = document.getElementById('myMenu');
+
+        btn.addEventListener('click', function(event) {
+            event.preventDefault();
+            menu.classList.toggle('open-state');
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>

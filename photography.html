@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography | Studio Xingyan</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ewb3jrm.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-category="photography">
+
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="nav-left"></div>
+        <div class="nav-center">Studio Xingyan</div>
+        <div class="nav-right" id="liveTime">00:00:00</div>
+    </header>
+
+    <div class="page-header" style="padding-bottom: 20px;">
+        
+        <h1 class="page-title">Photography</h1>
+    </div>
+
+    <!-- 👇 虚拟画廊画布 -->
+    <main class="gallery-canvas" id="galleryCanvas">
+        <!-- JS 会在这里绝对定位每一张照片 -->
+    </main>
+
+    <!-- 👇 隐藏的沉浸式灯箱 (Lightbox) -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-close" id="lightboxClose">&times;</div>
+        
+        <!-- 🌟 新增：把照片和文字包在一起的隐形容器 -->
+        <div class="lightbox-content-wrapper">
+            <img src="" alt="Enlarged View" id="lightboxImg">
+            <div class="lightbox-meta" id="lightboxMeta">
+                <!-- JS 会在这里注入参数 -->
+            </div>
+        </div>
+
+    </div>
+<!-- 👇 补全：橙色菜单方块 (返回键) -->
+    <a href="#" class="back-square" id="menuBtn">
+        <img src="Assets/Xingyan_Branding_Logo-Transparent.webp" alt="Menu Logo" class="custom-logo">
+    </a>
+
+    <!-- 👇 补全：侧滑菜单 -->
+    <div class="side-menu" id="myMenu">
+        <img src="Assets/Profile.webp" alt="Profile" class="profile-photo">
+        <p class="bio">"this is me LOL"</p>
+        <nav class="menu-links">
+            <a href="design.html">Design</a>
+            <a href="photography.html">Photography</a>
+            <a href="video.html">Video</a>
+            <a href="index.html" style="margin-top: 40px; font-size: 18px; opacity: 0.5;">Back to Home</a>
+        </nav>
+    </div>
+
+    <!-- 确保这段脚本存在，用于激活菜单的点击侧滑功能 -->
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('myMenu').classList.toggle('open-state');
+        });
+    </script>
+
+    <!-- 这是你原有的主逻辑脚本引入 -->
+    <script src="script.js"></script>
+</body>
+</html>
+    <script src="script.js"></script>
+</body>
+</html>

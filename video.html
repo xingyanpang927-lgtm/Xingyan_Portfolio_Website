@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video | Studio Xingyan</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ewb3jrm.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-category="video">
+
+    <header class="top-nav">
+        <div class="nav-left"></div>
+        <div class="nav-center">Studio Xingyan</div>
+        <div class="nav-right" id="liveTime">00:00:00</div>
+    </header>
+
+    <div class="page-header">
+        <h1 class="page-title">Video Projects</h1>
+    </div>
+
+    <main class="portfolio-grid" id="portfolioGrid" style="margin-top: 0;">
+        </main>
+
+    <a href="#" class="back-square" id="menuBtn">
+        <img src="Assets/Xingyan_Branding_Logo-Transparent.webp" alt="Menu Logo" class="custom-logo">
+    </a>
+    
+    <div class="side-menu" id="myMenu">
+        <img src="Assets/Profile.webp" alt="Profile" class="profile-photo">
+        <p class="bio">"this is me LOL"</p>
+        <nav class="menu-links">
+            <a href="design.html">Design</a>
+            <a href="photography.html">Photography</a>
+            <a href="video.html">Video</a>
+            <a href="index.html" style="margin-top: 40px; font-size: 18px; opacity: 0.5;">Back to Home</a>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('myMenu').classList.toggle('open-state');
+        });
+    </script>
+</body>
+</html>
